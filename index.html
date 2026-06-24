@@ -139,8 +139,15 @@
       onclick="toggleNhac()"
       class="fixed right-3 top-[max(0.75rem,env(safe-area-inset-top))] z-50 grid h-11 w-11 place-items-center rounded-full bg-white text-xl toon-sm toon-press"
     >
-      🔊
+      🔇
     </button>
+    <!-- Gợi ý bật nhạc -->
+    <div
+      id="musicHint"
+      class="fixed right-3 top-[max(3.75rem,calc(env(safe-area-inset-top)+3.5rem))] z-50 animate-wiggle rounded-2xl bg-pink-400 px-3 py-2 text-xs font-bold text-white toon-sm"
+    >
+      Bật nhạc cho xịn nha 🎵
+    </div>
 
     <!-- ============ SPLASH / KHỞI ĐỘNG ============ -->
     <main
@@ -873,28 +880,25 @@
         renderLine();
       }
 
-      // ----- Nhạc nền (mặc định BẬT) -----
+      // ----- Nhạc nền (mặc định TẮT) -----
       const bgSound = new Audio("media/bg-sound.mp3");
       bgSound.loop = true;
       bgSound.volume = 0.3;
-      let nhacOn = true; // mặc định bật
+      let nhacOn = false; // mặc định tắt
       function toggleNhac() {
         nhacOn = !nhacOn;
         const btn = document.getElementById("musicToggle");
         if (nhacOn) {
           bgSound.play().catch(() => {});
-          btn.textContent = "🔊";
+          btn.textContent = "🎵";
         } else {
           bgSound.pause();
           btn.textContent = "🔇";
         }
+        // ẩn gợi ý sau khi người dùng đã bấm
+        const hint = document.getElementById("musicHint");
+        if (hint) hint.style.display = "none";
       }
-      // tự phát nhạc sau tương tác đầu tiên (trình duyệt chặn autoplay)
-      function khoiDongNhac() {
-        if (nhacOn) bgSound.play().catch(() => {});
-        document.removeEventListener("pointerdown", khoiDongNhac, true);
-      }
-      document.addEventListener("pointerdown", khoiDongNhac, true);
 
       // ----- Âm thanh click cho mọi lần nhấn -----
       const clickSound = new Audio("media/click.mp3");
